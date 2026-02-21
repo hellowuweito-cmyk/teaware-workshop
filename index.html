@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teaware Beyond Aesthetics — 4-Week Live Workshop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Karla:ital,wght@0,400;0,500;0,700;1,400&family=Inconsolata:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream:   #e8e4db;
+  --cream-d: #ddd9cf;
+  --black:   #0d0d0b;
+  --black-2: #1a1a18;
+  --mid:     #4a4a42;
+  --faint:   #9a9a8e;
+  --rule:    rgba(13,13,11,0.1);
+  --rule-hv: rgba(13,13,11,0.22);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--cream);
+  color:var(--black);
+  font-family:'Inconsolata',monospace;
+  overflow-x:hidden;
+  line-height:1.6;
+}
+body::after{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23g)' opacity='.04'/%3E%3C/svg%3E");
+  opacity:.7;
+}
+@keyframes slideUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:translateY(0)}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  background:var(--cream);border-bottom:1px solid var(--rule);
+  padding:1rem 2.5rem;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.nav-mark{font-family:'Karla',sans-serif;font-size:.75rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--black)}
+.nav-date{font-family:'Karla',sans-serif;font-size:.7rem;font-weight:400;letter-spacing:.12em;color:var(--faint);text-transform:uppercase}
+.nav-cta{
+  font-family:'Karla',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--cream);text-decoration:none;
+  background:var(--black);border:1.5px solid var(--black);padding:.4rem 1rem;
+  transition:background .2s,color .2s;
+}
+.nav-cta:hover{background:var(--black-2);border-color:var(--black-2)}
+@media(max-width:760px){nav{padding:1rem 1.5rem}.nav-date{display:none}}
+
+/* ── HERO ── */
+.hero{max-width:1200px;margin:0 auto;padding:10rem 2.5rem 5rem;animation:slideUp 1s ease both;}
+.hero-eyebrow{
+  font-family:'Karla',sans-serif;font-size:.72rem;font-weight:500;letter-spacing:.26em;
+  text-transform:uppercase;color:var(--faint);margin-bottom:3.5rem;display:block;
+  border-top:1px solid var(--rule-hv);padding-top:1.2rem;
+}
+.hero-grid{display:grid;grid-template-columns:1fr 320px;gap:5rem;align-items:start;}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr;gap:3rem}}
+
+h1.hero-title{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:clamp(5rem,10vw,9.5rem);
+  font-weight:300;line-height:.92;
+  color:var(--black);
+  letter-spacing:-.02em;
+  margin-bottom:2.5rem;
+}
+h1.hero-title em{font-style:italic;font-weight:300}
+.hero-body{
+  font-family:'Inconsolata',monospace;
+  font-size:1rem;line-height:1.8;color:var(--mid);
+  max-width:500px;
+  border-top:1px solid var(--rule-hv);padding-top:1.5rem;margin-top:.5rem;
+}
+
+/* aside card */
+.hero-aside{border:1.5px solid var(--black);overflow:hidden;margin-top:.5rem}
+.aside-header{
+  background:var(--black);color:var(--cream);padding:1.1rem 1.8rem;
+  font-family:'Karla',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
+}
+.aside-body{padding:1.8rem;}
+.aside-row{padding:.75rem 0;border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;align-items:baseline;gap:1rem;}
+.aside-row:first-child{padding-top:0}
+.aside-row:last-of-type{border-bottom:none;padding-bottom:0}
+.aside-lbl{font-family:'Karla',sans-serif;font-size:.62rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);flex-shrink:0}
+.aside-val{font-family:'Karla',sans-serif;font-size:.9rem;font-weight:400;color:var(--black);text-align:right}
+.aside-val.price{font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:600;line-height:1;color:var(--black)}
+.aside-cta{
+  display:block;margin-top:1.8rem;background:var(--black);color:var(--cream);text-align:center;
+  text-decoration:none;font-family:'Karla',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.16em;
+  text-transform:uppercase;padding:1rem;transition:background .2s;
+}
+.aside-cta:hover{background:var(--black-2)}
+.aside-note{font-family:'Karla',sans-serif;font-size:.62rem;font-weight:400;color:var(--faint);text-align:center;margin-top:.8rem;line-height:1.6;letter-spacing:.06em}
+
+/* ── SHARED ── */
+section.wrap{max-width:1200px;margin:0 auto;padding:6rem 2.5rem}
+@media(max-width:800px){section.wrap{padding:4rem 1.5rem}}
+
+.lbl{
+  font-family:'Karla',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.24em;
+  text-transform:uppercase;color:var(--black);margin-bottom:2.5rem;display:block;
+  border-top:2px solid var(--black);padding-top:1rem;
+}
+
+/* ── WHY THIS WORKSHOP ── */
+.premise-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:7rem;align-items:start}
+@media(max-width:800px){.premise-grid{grid-template-columns:1fr;gap:3rem}}
+
+/* Key text: first question gets Cormorant treatment */
+.prose p{font-family:'Inconsolata',monospace;font-size:1rem;line-height:1.85;color:var(--mid);margin-bottom:1.3em}
+.prose p:last-child{margin-bottom:0}
+.prose .pull{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:clamp(1.5rem,2.5vw,2.1rem);
+  font-weight:400;font-style:italic;
+  color:var(--black);line-height:1.3;
+  display:block;margin-bottom:1.3em;
+}
+
+.what-box{border-top:2px solid var(--black);padding-top:1.5rem;}
+.what-title{font-family:'Karla',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--black);margin-bottom:1.5rem;display:block;}
+.what-body p{font-family:'Inconsolata',monospace;font-size:1rem;line-height:1.8;color:var(--mid);margin-bottom:1em}
+.what-statement{border-top:1px solid var(--rule-hv);margin-top:2rem;padding-top:1.8rem;}
+.what-statement p{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:clamp(1.4rem,2.2vw,1.9rem);
+  font-weight:400;line-height:1.4;color:var(--black);
+}
+.what-statement em{font-style:italic;}
+
+/* ── WHAT WILL CHANGE ── */
+.change-section{background:var(--black);color:var(--cream)}
+.change-inner{max-width:1200px;margin:0 auto;padding:6rem 2.5rem}
+.change-section .lbl{color:var(--cream);border-top-color:rgba(232,228,219,.3)}
+.change-intro{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:clamp(1.6rem,3vw,2.4rem);
+  font-style:italic;font-weight:300;
+  color:rgba(232,228,219,.9);max-width:620px;margin-bottom:4rem;line-height:1.3;
+}
+.change-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid rgba(232,228,219,.1);}
+@media(max-width:640px){.change-grid{grid-template-columns:1fr}}
+.change-item{padding:2.2rem 3rem 2.2rem 0;border-bottom:1px solid rgba(232,228,219,.1);display:flex;gap:1.5rem;}
+.change-item:nth-child(even){padding-left:3rem;padding-right:0;border-left:1px solid rgba(232,228,219,.1);}
+@media(max-width:640px){.change-item:nth-child(even){padding-left:0;border-left:none}}
+.change-num{
+  font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:300;font-style:italic;
+  color:rgba(232,228,219,.12);flex-shrink:0;line-height:1;
+}
+.change-text{font-family:'Inconsolata',monospace;font-size:.95rem;line-height:1.75;color:rgba(232,228,219,.7);padding-top:.3rem}
+.change-statement{
+  margin-top:5rem;display:flex;gap:5rem;align-items:center;flex-wrap:wrap;
+  border-top:1px solid rgba(232,228,219,.1);padding-top:3.5rem;
+}
+.change-pull{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:clamp(1.8rem,3.5vw,3rem);font-style:italic;font-weight:300;line-height:1.2;color:var(--cream);
+}
+.btn-outline-light{
+  display:inline-block;flex-shrink:0;
+  border:1.5px solid rgba(232,228,219,.4);color:rgba(232,228,219,.8);text-decoration:none;
+  font-family:'Karla',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  padding:.9rem 2.2rem;transition:all .2s;
+}
+.btn-outline-light:hover{border-color:var(--cream);color:var(--black);background:var(--cream)}
+
+/* ── HOW WE WORK ── */
+.methods-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:2px solid var(--black);}
+@media(max-width:800px){.methods-grid{grid-template-columns:1fr}}
+.method{padding:3rem 2.5rem 3rem 0;border-bottom:1px solid var(--rule);}
+.method:not(:first-child){padding-left:2.5rem;border-left:1px solid var(--rule-hv);}
+@media(max-width:800px){.method,.method:not(:first-child){padding:2.5rem 0;border-left:none;border-bottom:1px solid var(--rule);}}
+.method-num{
+  font-family:'Cormorant Garamond',serif;font-size:5rem;font-weight:300;font-style:italic;
+  line-height:1;color:rgba(13,13,11,.07);margin-bottom:.3rem;display:block;
+}
+.method-name{
+  font-family:'Cormorant Garamond',Georgia,serif;font-size:2rem;font-weight:300;
+  font-style:italic;color:var(--black);margin-bottom:.4rem;line-height:1.1;
+}
+.method-tag{
+  font-family:'Karla',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--faint);margin-bottom:1.5rem;display:block;
+}
+.method-body{font-family:'Inconsolata',monospace;font-size:.92rem;line-height:1.8;color:var(--mid)}
+
+/* ── PROGRAMME ── */
+.weeks{border-top:2px solid var(--black);}
+.week{display:grid;grid-template-columns:6rem 1fr 1.3fr;border-bottom:1px solid var(--rule);transition:background .15s;}
+.week:hover{background:var(--cream-d)}
+@media(max-width:660px){.week{grid-template-columns:1fr}}
+.week-n{font-family:'Karla',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);padding:2.2rem 0;}
+.week-title-col{padding:2.2rem 2rem;border-left:1px solid var(--rule);}
+.week-title{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:400;font-style:italic;color:var(--black);margin-bottom:.2rem;line-height:1.2}
+.week-desc-col{padding:2.2rem 2rem;border-left:1px solid var(--rule)}
+.week-desc{font-family:'Inconsolata',monospace;font-size:.9rem;line-height:1.8;color:var(--mid)}
+@media(max-width:660px){.week-n{padding:1.5rem 0 .3rem}.week-title-col,.week-desc-col{border-left:none;padding:1rem 0}}
+
+/* ── WHAT YOU RECEIVE ── */
+.receive-intro{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:clamp(1.8rem,3vw,2.6rem);
+  font-style:italic;font-weight:300;line-height:1.25;
+  color:var(--black);margin-bottom:3.5rem;max-width:700px;
+}
+.receive-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1.5px solid var(--black);}
+@media(max-width:640px){.receive-grid{grid-template-columns:1fr}}
+.receive-item{padding:2.5rem 2.8rem;border-bottom:1px solid var(--rule-hv);}
+.receive-item:nth-child(odd){border-right:1px solid var(--rule-hv);}
+.receive-item:nth-last-child(-n+2){border-bottom:none}
+@media(max-width:640px){.receive-item:nth-child(odd){border-right:none}.receive-item:nth-last-child(2){border-bottom:1px solid var(--rule-hv)}.receive-item:last-child{border-bottom:none}}
+.receive-label{font-family:'Karla',sans-serif;font-size:.68rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--black);display:block;margin-bottom:1rem;}
+.receive-text{font-family:'Inconsolata',monospace;font-size:.92rem;line-height:1.8;color:var(--mid)}
+
+/* ── WHO ── */
+.who-grid{display:grid;grid-template-columns:1fr 1fr;gap:7rem;align-items:start}
+@media(max-width:720px){.who-grid{grid-template-columns:1fr;gap:3rem}}
+.who-statement{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:clamp(1.7rem,2.8vw,2.4rem);
+  font-weight:300;font-style:italic;line-height:1.3;color:var(--black);margin-bottom:1.5rem;
+}
+.who-note{font-family:'Inconsolata',monospace;font-size:.9rem;font-style:italic;color:var(--faint);line-height:1.7;border-left:2px solid var(--rule-hv);padding-left:1rem;}
+.who-list{list-style:none;border-top:1.5px solid var(--black);}
+.who-item{padding:1.2rem 0;border-bottom:1px solid var(--rule);display:flex;gap:1rem;align-items:baseline;}
+.who-dash{font-family:'Karla',sans-serif;color:var(--faint);font-size:.7rem;font-weight:700;flex-shrink:0}
+.who-text{font-family:'Inconsolata',monospace;font-size:.95rem;line-height:1.6;color:var(--mid)}
+.who-text strong{color:var(--black);font-weight:700}
+
+/* ── FROM MY PRACTICE ── */
+.practice-section{background:var(--black);border-top:2px solid var(--black);}
+.practice-inner{max-width:1200px;margin:0 auto;padding:6rem 2.5rem}
+.practice-section .lbl{color:rgba(232,228,219,.5);border-top-color:rgba(232,228,219,.15)}
+.practice-lead{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:clamp(2rem,4vw,3.5rem);
+  font-weight:300;font-style:italic;line-height:1.2;color:var(--cream);
+  margin-bottom:3rem;max-width:800px;
+}
+.practice-body{max-width:680px;}
+.practice-body p{font-family:'Inconsolata',monospace;font-size:.95rem;line-height:1.9;color:rgba(232,228,219,.55);margin-bottom:1.3em}
+.practice-body p:last-child{margin-bottom:0}
+.practice-body strong{color:rgba(232,228,219,.9);font-weight:500}
+
+/* ── PRICING ── */
+.pricing-section{border-top:2px solid var(--black);background:var(--cream)}
+.pricing-inner{max-width:1200px;margin:0 auto;padding:6rem 2.5rem;display:grid;grid-template-columns:1fr 380px;gap:7rem;align-items:start;}
+@media(max-width:860px){.pricing-inner{grid-template-columns:1fr;gap:3rem}}
+.pricing-text h2{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:clamp(3rem,5vw,5rem);font-weight:300;font-style:italic;line-height:1;
+  color:var(--black);margin-bottom:2rem;letter-spacing:-.02em;
+}
+.pricing-text p{font-family:'Inconsolata',monospace;font-size:.97rem;line-height:1.85;color:var(--mid);margin-bottom:1em}
+.pricing-text p:last-child{margin-bottom:0}
+.pricing-text em{font-style:italic;color:var(--black);font-weight:500}
+.pricing-meta{
+  margin-top:2rem;font-family:'Karla',sans-serif;font-size:.65rem;font-weight:500;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--faint);line-height:2.2;
+  border-top:1px solid var(--rule-hv);padding-top:1.2rem;
+}
+.price-card{border:2px solid var(--black);overflow:hidden}
+.price-card-head{
+  background:var(--black);color:var(--cream);padding:2rem 2.2rem;
+  display:flex;justify-content:space-between;align-items:flex-end;
+}
+.price-card-eyebrow{font-family:'Karla',sans-serif;font-size:.62rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(232,228,219,.4);display:block;margin-bottom:.5rem;}
+.price-card-num{font-family:'Cormorant Garamond',serif;font-size:4.5rem;font-weight:300;line-height:1;color:var(--cream)}
+.price-card-period{font-family:'Karla',sans-serif;font-size:.6rem;font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:rgba(232,228,219,.35);display:block;margin-top:.3rem}
+.price-card-body{padding:2rem 2.2rem}
+.price-features{list-style:none;border-top:1px solid var(--rule);padding-top:1.4rem;margin-bottom:2.2rem;display:flex;flex-direction:column;gap:.9rem}
+.price-features li{font-family:'Inconsolata',monospace;font-size:.9rem;line-height:1.5;color:var(--mid);padding-left:1.4rem;position:relative}
+.price-features li::before{content:'—';position:absolute;left:0;color:var(--faint)}
+.btn-enroll{
+  display:block;background:var(--black);color:var(--cream);text-decoration:none;text-align:center;
+  font-family:'Karla',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  padding:1.1rem;transition:background .2s;
+}
+.btn-enroll:hover{background:var(--black-2)}
+.price-scarcity{font-family:'Karla',sans-serif;font-size:.62rem;font-weight:400;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);text-align:center;margin-top:1rem;line-height:1.6}
+
+/* ── CLOSING ── */
+.closing{border-top:2px solid var(--black);padding:8rem 2.5rem;background:var(--cream-d)}
+.closing-inner{max-width:900px;margin:0 auto}
+.closing-pull{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:clamp(2rem,4.5vw,3.8rem);
+  font-weight:300;font-style:italic;line-height:1.2;
+  color:var(--black);margin-bottom:2.5rem;
+}
+.closing-body{font-family:'Inconsolata',monospace;font-size:1rem;line-height:1.85;color:var(--mid);margin-bottom:3rem;max-width:560px;}
+.closing-rule{width:100%;height:1px;background:var(--rule-hv);margin:3rem 0}
+.closing-foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.5rem}
+.closing-meta{font-family:'Karla',sans-serif;font-size:.65rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);}
+.btn-cta-dark{
+  display:inline-block;border:1.5px solid var(--black);color:var(--black);text-decoration:none;
+  font-family:'Karla',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  padding:.9rem 2.2rem;transition:background .2s,color .2s;
+}
+.btn-cta-dark:hover{background:var(--black);color:var(--cream)}
+
+footer{
+  background:var(--black);padding:1.5rem 2.5rem;
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:.7rem;
+}
+footer span{
+  font-family:'Karla',sans-serif;font-size:.62rem;font-weight:400;letter-spacing:.12em;
+  text-transform:uppercase;color:rgba(232,228,219,.2);
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-mark">Teaware Beyond Aesthetics</span>
+  <span class="nav-date">Starting 11 March 2026</span>
+  <a href="https://buy.stripe.com/8x27sE4ks9eEgKJecugfu01" class="nav-cta">Reserve Your Seat</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <span class="hero-eyebrow">4-Week Live Workshop &nbsp;·&nbsp; Zoom &nbsp;·&nbsp; Founding Cohort &nbsp;·&nbsp; Starting 11 March 2026</span>
+  <div class="hero-grid">
+    <div>
+      <h1 class="hero-title">Tea&shy;ware<br><em>Beyond</em><br>Aesthe&shy;tics</h1>
+      <p class="hero-body">Reframe how you see, understand, and evaluate tea vessels. Move beyond aesthetics, taste, and trend — and learn to approach teaware through structure, history, and necessity.</p>
+    </div>
+    <div class="hero-aside">
+      <div class="aside-header">Workshop Details</div>
+      <div class="aside-body">
+        <div class="aside-row"><span class="aside-lbl">Starts</span><span class="aside-val">11 March 2026</span></div>
+        <div class="aside-row"><span class="aside-lbl">Format</span><span class="aside-val">Live · Zoom</span></div>
+        <div class="aside-row"><span class="aside-lbl">Duration</span><span class="aside-val">4 weeks · 8 hours</span></div>
+        <div class="aside-row"><span class="aside-lbl">Sessions</span><span class="aside-val">1 × 2h per week</span></div>
+        <div class="aside-row"><span class="aside-lbl">Price</span><span class="aside-val price">€129</span></div>
+        <a href="https://buy.stripe.com/8x27sE4ks9eEgKJecugfu01" class="aside-cta">Reserve Your Seat</a>
+        <p class="aside-note">Founding cohort pricing only · Will not be repeated</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WHY THIS WORKSHOP -->
+<section class="wrap">
+  <span class="lbl reveal">Why This Workshop</span>
+  <div class="premise-grid">
+    <div class="prose reveal">
+      <p>Most tea education focuses on culture and aesthetics as they appear today — what is admired, collected, or considered refined.</p>
+      <p>What is often missing is awareness of why these forms came into being at all.</p>
+      <p>Tea ware is rarely approached as part of a centuries-long conversation shaped by material limits, daily practice, and lived reality.</p>
+      <p>This workshop asks a different question:</p>
+      <em class="pull">What made this form inevitable?</em>
+      <p>By reconstructing the conditions that shaped traditional vessels, we reconnect present practice with the realities that made these forms inevitable.</p>
+      <p>If you have felt something essential was missing in how tea ware is usually discussed, this workshop is made to deepen that conversation.</p>
+    </div>
+    <div class="reveal">
+      <div class="what-box">
+        <span class="what-title">What This Workshop Is</span>
+        <div class="what-body">
+          <p>This is not a tea appreciation class.<br>This is a structured reframing.</p>
+          <p>For four weeks, we examine teaware through an active archaeological approach — uncovering the forces that shaped form and the logic behind enduring structures.</p>
+        </div>
+        <div class="what-statement">
+          <p>The goal is not more information.<br><em>The goal is a shift in perception.</em></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT WILL CHANGE -->
+<section class="change-section">
+  <div class="change-inner">
+    <span class="lbl reveal">What Will Change</span>
+    <p class="change-intro reveal">After this workshop, you will not approach tea ware the same way.</p>
+    <div class="change-grid">
+      <div class="change-item reveal">
+        <span class="change-num">01</span>
+        <span class="change-text">You will move from aesthetic judgment to structural understanding — seeing vessels as responses to necessity, not expressions of style</span>
+      </div>
+      <div class="change-item reveal">
+        <span class="change-num">02</span>
+        <span class="change-text">You will understand why certain forms became inevitable within specific historical and material conditions</span>
+      </div>
+      <div class="change-item reveal">
+        <span class="change-num">03</span>
+        <span class="change-text">You will begin to participate consciously in the ongoing conversation that tea has sustained for centuries — recognizing tea ware as part of that continuity, not separate from it</span>
+      </div>
+      <div class="change-item reveal" style="border-bottom:none">
+        <span class="change-num">04</span>
+        <span class="change-text">You will develop a clear internal framework that guides how you select, use, and evaluate tea ware — with awareness instead of instinct</span>
+      </div>
+    </div>
+    <div class="change-statement reveal">
+      <p class="change-pull">What changes is not the object.<br><em>What changes is your way of seeing it.</em></p>
+      <a href="https://buy.stripe.com/8x27sE4ks9eEgKJecugfu01" class="btn-outline-light">Reserve Your Seat</a>
+    </div>
+  </div>
+</section>
+
+<!-- HOW WE WORK -->
+<section class="wrap" style="padding-bottom:2rem">
+  <span class="lbl reveal">How We Work</span>
+  <p class="reveal" style="font-size:1.1rem;color:var(--mid);font-style:italic;margin-bottom:3rem;max-width:500px;">This workshop unfolds through three dimensions.</p>
+  <div class="methods-grid">
+    <div class="method reveal">
+      <span class="method-num">I</span>
+      <h3 class="method-name">Archaeological</h3>
+      <span class="method-tag">Reconstructing Ways of Living</span>
+      <p class="method-body">We approach the past archaeologically — not as dates or styles, but as lived conditions. We examine the landscape, available materials, kiln technologies, social structures, labor, and daily rhythms that shaped tea practice. Tea vessels are not isolated objects. They are outcomes of specific environments and ways of being. To understand form, we must understand the world that made it inevitable.</p>
+    </div>
+    <div class="method reveal">
+      <span class="method-num">II</span>
+      <h3 class="method-name">Ontological</h3>
+      <span class="method-tag">Understanding How Reality Was Experienced</span>
+      <p class="method-body">We explore how tea, material, and human presence were related. What assumptions shaped practice? How was clay understood? What did use mean? How did cosmology, social structure, and environment inform daily gestures? Form reflects not only function — but worldview. To read a vessel deeply is to glimpse the ontology behind it.</p>
+    </div>
+    <div class="method reveal">
+      <span class="method-num">III</span>
+      <h3 class="method-name">Structural & Reflective</h3>
+      <span class="method-tag">From Object to Participation</span>
+      <p class="method-body">We analyze proportion, geometry, and material logic — but not in isolation. We ask what kind of life, practice, and attention a vessel presupposes. At the same time, you examine your own assumptions. This is not passive study. It is a reorientation. You begin to recognize when a vessel participates in a centuries-long continuity — and when it stands outside of it. You move from observer to conscious participant in that ongoing conversation.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMME -->
+<section class="wrap" id="curriculum">
+  <span class="lbl reveal">Programme Structure</span>
+  <p class="reveal" style="font-size:1rem;color:var(--faint);font-family:'Karla',sans-serif;font-size:.68rem;font-weight:400;letter-spacing:.15em;text-transform:uppercase;margin-bottom:2.5rem;">4 Weeks · 8 Hours Total · Live on Zoom · Each session builds progressively</p>
+  <div class="weeks">
+    <div class="week reveal">
+      <div class="week-n">Week 01</div>
+      <div class="week-title-col"><h3 class="week-title">Questioning Aesthetics</h3></div>
+      <div class="week-desc-col"><p class="week-desc">We begin by examining the assumptions behind how teaware is typically discussed and evaluated — and why aesthetics alone is insufficient as a framework.</p></div>
+    </div>
+    <div class="week reveal">
+      <div class="week-n">Week 02</div>
+      <div class="week-title-col"><h3 class="week-title">Reading Form as Consequence</h3></div>
+      <div class="week-desc-col"><p class="week-desc">We trace traditional forms back to the conditions that made them inevitable — kiln technology, clay, ritual context, social structure. The past becomes a teacher of conditions, not of forms to copy.</p></div>
+    </div>
+    <div class="week reveal">
+      <div class="week-n">Week 03</div>
+      <div class="week-title-col"><h3 class="week-title">Material Logic and Structural Necessity</h3></div>
+      <div class="week-desc-col"><p class="week-desc">We develop a shared analytical methodology — a systematic way of approaching any vessel and understanding what made its form structurally necessary.</p></div>
+    </div>
+    <div class="week reveal">
+      <div class="week-n">Week 04</div>
+      <div class="week-title-col"><h3 class="week-title">Alignment, Integrity, and Contemporary Design</h3></div>
+      <div class="week-desc-col"><p class="week-desc">We apply everything developed to contemporary teaware — examining where modern design aligns with necessity and where it drifts into performance.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT YOU RECEIVE -->
+<section class="wrap">
+  <span class="lbl reveal">What You Receive</span>
+  <p class="receive-intro reveal">This is not passive learning.<br><em>It is structured reorientation.</em></p>
+  <div class="receive-grid reveal">
+    <div class="receive-item">
+      <span class="receive-label">Live Teaching</span>
+      <p class="receive-text">4 live sessions via Zoom — 8 hours total. Each session builds on the last with direct interaction throughout.</p>
+    </div>
+    <div class="receive-item">
+      <span class="receive-label">Session Structure</span>
+      <p class="receive-text">Conceptual framework · historical reconstruction · structural analysis · guided discussion · workbook exercises</p>
+    </div>
+    <div class="receive-item">
+      <span class="receive-label">Analytical Framework</span>
+      <p class="receive-text">A set of tools and methods for reading teaware that you keep and reuse permanently — beyond this workshop.</p>
+    </div>
+    <div class="receive-item">
+      <span class="receive-label">Recordings & Access</span>
+      <p class="receive-text">Full recordings of every session available to all participants. Review at your own pace, as many times as needed.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHO THIS IS FOR -->
+<section class="wrap">
+  <span class="lbl reveal">Who This Is For</span>
+  <div class="who-grid">
+    <div class="reveal">
+      <p class="who-statement">This workshop is for you if you want to move beyond aesthetic appreciation.</p>
+      <p class="who-note">No advanced expertise required. Only attention and willingness to question.</p>
+    </div>
+    <ul class="who-list reveal">
+      <li class="who-item"><span class="who-dash">—</span><span class="who-text">You feel something is missing in how teaware is discussed</span></li>
+      <li class="who-item"><span class="who-dash">—</span><span class="who-text"><strong>Chajin</strong> seeking deeper structural clarity in their practice</span></li>
+      <li class="who-item"><span class="who-dash">—</span><span class="who-text"><strong>Teaware makers</strong> wanting to design from necessity, not imagination</span></li>
+      <li class="who-item"><span class="who-dash">—</span><span class="who-text"><strong>Tea ceremony hosts and facilitators</strong> wanting to transmit genuine understanding</span></li>
+      <li class="who-item"><span class="who-dash">—</span><span class="who-text"><strong>Serious enthusiasts</strong> ready to refine their perception beyond preference</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="practice-section">
+  <div class="practice-inner">
+    <span class="lbl reveal">From My Practice</span>
+    <p class="practice-lead reveal">I am a teaware maker and a tea practitioner.</p>
+    <div class="practice-body reveal">
+      <p>Over time, I realized I could not shape teaware without staying close to tea itself. The forms I was making only began to make sense through sustained brewing, observing, and listening.</p>
+      <p>The framework I share in this workshop emerged from years of working at the intersection of tea and clay — shaping vessels, studying historical pieces, testing forms, questioning, failing, and adjusting.</p>
+      <p>I do not speak as a historian or academic. What I offer comes from direct, hands-on relationship with tea and material — and this process is ongoing. It is a lifelong conversation.</p>
+      <p>This workshop gathers what has become clear so far.</p>
+      <p>The first cohort matters to me. I am not offering a simplified overview, but the structure that developed through years of close work with tea and the objects that serve it.</p>
+      <p><strong>If you join, you step into that continuing inquiry between tea, clay, and form.</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing-section" id="enroll">
+  <div class="pricing-inner">
+    <div class="pricing-text reveal">
+      <h2>Founding<br>Cohort</h2>
+      <p>This is the first public edition of this workshop. To make it accessible and build the first group of participants, the founding price has been set significantly below what future editions will carry.</p>
+      <p><em>This price will not be offered again.</em> Future editions will increase. Seats are limited to maintain quality discussion and interaction.</p>
+      <div class="pricing-meta">
+        Start: 11 March &nbsp;·&nbsp; Live on Zoom &nbsp;·&nbsp; 4 Weeks<br>
+        Workbook included &nbsp;·&nbsp; Recordings included
+      </div>
+    </div>
+    <div class="price-card reveal">
+      <div class="price-card-head">
+        <div>
+          <span class="price-card-eyebrow">Founding Price</span>
+          <span class="price-card-period">One-time · Full Workshop</span>
+        </div>
+        <div>
+          <div class="price-card-num">€129</div>
+        </div>
+      </div>
+      <div class="price-card-body">
+        <ul class="price-features">
+          <li>4 live sessions (8 hours total) via Zoom</li>
+          <li>Structured workbook from session one</li>
+          <li>Full session recordings</li>
+          <li>Analytical tools to keep permanently</li>
+          <li>Direct interaction with fellow practitioners</li>
+        </ul>
+        <a href="https://buy.stripe.com/8x27sE4ks9eEgKJecugfu01" class="btn-enroll">Reserve Your Seat — €129</a>
+        <p class="price-scarcity">Limited seats · Founding price closes with this cohort</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section class="closing">
+  <div class="closing-inner">
+    <p class="closing-pull reveal">This is not about collecting more objects.<br>It is about refining how you relate to them.</p>
+    <p class="closing-body reveal">If that speaks to you, you are welcome.</p>
+    <div class="closing-rule"></div>
+    <div class="closing-foot reveal">
+      <span class="closing-meta">Starting 11 March 2026 · Live on Zoom</span>
+      <a href="https://buy.stripe.com/8x27sE4ks9eEgKJecugfu01" class="btn-cta-dark">Reserve Your Seat</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>Teaware Beyond Aesthetics — Founding Cohort 2025</span>
+  <span>Questions? Reach out directly.</span>
+</footer>
+
+<script>
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const siblings = [...entry.target.parentElement.querySelectorAll(':scope > .reveal:not(.in)')];
+      const idx = siblings.indexOf(entry.target);
+      setTimeout(() => entry.target.classList.add('in'), Math.max(0, idx) * 95);
+      io.unobserve(entry.target);
+    });
+  }, { threshold: 0.06, rootMargin: '0px 0px -20px 0px' });
+  els.forEach(el => io.observe(el));
+</script>
+</body>
+</html>
